@@ -41,7 +41,7 @@ __Symmetric tree__:
 
 `THeight_legacy()` is used to create a symmetric tree, which takes two main arguments `h` and `degree`. A customized `Node` class can be passed through the argument `new_node` (default is `TreeNode`). To create a tree with a height of 3 and a degree of 2:
 ```python
-from hyperiax.tree.builders import THeight_legacy, assymetric_tree, tree_from_newick
+from hyperiax.tree.builders import THeight_legacy, asymetric_tree, tree_from_newick
 tree = THeight_legacy(h=3, degree=2)
 tree.plot_tree_text()
 ```
@@ -57,9 +57,9 @@ tree.plot_tree_text()
 
 __Asymmetric binary tree__:
 
-If you want to create an asymmetric binary tree, call `assymmetric_tree()`:
+If you want to create an asymmetric binary tree, call `asymmetric_tree()`:
 ```python
-tree = assymetric_tree(h=3)
+tree = asymetric_tree(h=3)
 tree.plot_tree_text()
 ```
 ```
@@ -104,7 +104,7 @@ tree.plot_tree_text()
 
 After determining the topology of the tree, you would probably like to assign data at each node and specify the edge length (which is unnecessary if you use a Newick string to create the tree).
 
-If you have a list or array to store concrete node data, you can assign them to each node by implicit broadcasting and access them afterwards through the same key access as the `TreeNode`:
+If you have a list or array to store concrete node data, you can assign them to each node by implicit broadcasting and access them afterward through the same key access as the `TreeNode`:
 ```python
 import jax.numpy as jnp
 # Example data values to be assigned, the value stored in each node has a shape of (2, )
