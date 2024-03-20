@@ -41,35 +41,38 @@ __Symmetric tree__:
 
 `THeight_legacy()` is used to create a symmetric tree, which takes two main arguments `h` and `degree`. A customized `Node` class can be passed through the argument `new_node` (default is `TreeNode`). To create a tree with a height of 3 and a degree of 2:
 ```python
-from hyperiax.tree.builders import THeight_legacy, asymetric_tree, tree_from_newick
+from hyperiax.tree.builders import THeight_legacy, asymmetric_tree, tree_from_newick
+from hyperiax.tree.utils import HypTreeFormatter
 tree = THeight_legacy(h=3, degree=2)
-tree.plot_tree_text()
+tree_formatter = HypTreeFormatter(tree)   # Wrap the tree with a formatter for nicer visualization
+tree_formatter.print_tree()
 ```
 ```
-└──*
-   ├──*
-   │  ├──*
-   │  └──*
-   └──*
-      ├──*
-      └──*
+       *
+   ┌───┴───┐
+   *       *
+ ┌─┴─┐   ┌─┴─┐
+ *   *   *   *
+┌┴┐ ┌┴┐ ┌┴┐ ┌┴┐
+* * * * * * * *
 ```
 
 __Asymmetric binary tree__:
 
 If you want to create an asymmetric binary tree, call `asymmetric_tree()`:
 ```python
-tree = asymetric_tree(h=3)
-tree.plot_tree_text()
+tree = asymmetric_tree(h=3)
+tree_formatter = HypTreeFormatter(tree)   # Wrap the tree with a formatter for nicer visualization
+tree_formatter.print_tree()
 ```
 ```
-└──*
-   ├──*
-   └──*
-      ├──*
-      └──*
-         ├──*
-         └──*
+ *
+┌┴─┐
+*  *
+  ┌┴─┐
+  *  *
+    ┌┴┐
+    * *
 ```
 
 __Newick tree__:
@@ -79,27 +82,29 @@ The most flexible way of creating a tree is to use the [Newick format](https://e
 # Simplest Newick string without node name and edge length
 newick_str = "((,),);"
 tree = tree_from_newick(newick_str)
-tree.plot_tree_text()
+tree_formatter = HypTreeFormatter(tree)
+tree_formatter.print_tree()
 ```
 ```
-└──*
-   ├──*
-   │  ├──*
-   │  └──*
-   └──*
+  *
+ ┌┴─┐
+ *  *
+┌┴┐
+* *
 ```
 ```python
 # Common Newick string with node names and edge lengths
 newick_str = "((A:0.2,B:0.1)C:0.3,D:0.1)F:0.5;"
 tree = tree_from_newick(newick_str)
-tree.plot_tree_text()
+tree_formatter = HypTreeFormatter(tree)
+tree_formatter.print_tree()
 ```
 ```
-└──F
-   ├──C
-   │  ├──A
-   │  └──B
-   └──D
+  F
+ ┌┴─┐
+ C  D
+┌┴┐
+A B
 ```
 
 After determining the topology of the tree, you would probably like to assign data at each node and specify the edge length (which is unnecessary if you use a Newick string to create the tree).
@@ -229,41 +234,31 @@ Finally, if you have a tree instance and would like to store the topology for fu
 ```python
 tree = THeight_legacy(h=3, degree=3)
 print("Old tree structure:")
-tree.plot_tree_text()
+tree_formatter = HypTreeFormatter(tree)
+tree_formatter.print_tree()
 tree_newick = tree.tree_to_newick()
 print("Newick string:"+tree_newick)
 new_tree = tree_from_newick(tree_newick)
+new_tree_formatter = HypTreeFormatter(tree)
 print("New tree structure:")
-new_tree.plot_tree_text()
+new_tree_formatter.print_tree()
 ```
 ```
 Old tree structure:
-└──*
-   ├──*
-   │  ├──*
-   │  ├──*
-   │  └──*
-   ├──*
-   │  ├──*
-   │  ├──*
-   │  └──*
-   └──*
-      ├──*
-      ├──*
-      └──*
+                          *
+        ┌─────────────────┼─────────────────┐
+        *                 *                 *
+  ┌─────┼─────┐     ┌─────┼─────┐     ┌─────┼─────┐
+  *     *     *     *     *     *     *     *     *
+┌─┼─┐ ┌─┼─┐ ┌─┼─┐ ┌─┼─┐ ┌─┼─┐ ┌─┼─┐ ┌─┼─┐ ┌─┼─┐ ┌─┼─┐
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
 Newick string:((,,),(,,),(,,));
 New tree structure:
-└──*
-   ├──*
-   │  ├──*
-   │  ├──*
-   │  └──*
-   ├──*
-   │  ├──*
-   │  ├──*
-   │  └──*
-   └──*
-      ├──*
-      ├──*
-      └──*
+                          *
+        ┌─────────────────┼─────────────────┐
+        *                 *                 *
+  ┌─────┼─────┐     ┌─────┼─────┐     ┌─────┼─────┐
+  *     *     *     *     *     *     *     *     *
+┌─┼─┐ ┌─┼─┐ ┌─┼─┐ ┌─┼─┐ ┌─┼─┐ ┌─┼─┐ ┌─┼─┐ ┌─┼─┐ ┌─┼─┐
+* * * * * * * * * * * * * * * * * * * * * * * * * * *
 ```
