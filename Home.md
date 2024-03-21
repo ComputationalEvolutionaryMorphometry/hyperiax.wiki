@@ -5,16 +5,16 @@ Home
 2. [What is Hyperiax for?](#what-is-hyperiax-for)
 3. [Why JAX?](#why-jax)
 
-Getting started
+[[Getting started]]
 1. Build a tree
-2. Execute your function on the tree
-3. Save and load a tree
+2. Create your tree functions and execute them
+3. Save the tree and load it
 
-Examples
-1. Mean estimation
-2. MCMC sampling
-3. LDDMM alignment
-4. PCA
+[[Examples]]
+* [Phylogenetic mean estimation](https://github.com/ComputationalEvolutionaryMorphometry/hyperiax/blob/main/examples/mean_estimation.ipynb)
+* [Hidden Markov model estimation](https://github.com/ComputationalEvolutionaryMorphometry/hyperiax/blob/main/examples/hmm.ipynb)
+* [MCMC parameter estimation on the whole tree](https://github.com/ComputationalEvolutionaryMorphometry/hyperiax/blob/main/examples/mcmc_Gaussian_BFFG.ipynb)
+* [LDDMM alignment of shapes through the whole tree](https://github.com/ComputationalEvolutionaryMorphometry/hyperiax/blob/main/examples/upwards_lddmm.ipynb)
 
 
 ## What is Hyperiax
