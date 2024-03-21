@@ -44,8 +44,7 @@ __Symmetric tree__:
 from hyperiax.tree.builders import THeight_legacy, asymmetric_tree, tree_from_newick
 from hyperiax.tree.utils import HypTreeFormatter
 tree = THeight_legacy(h=3, degree=2)
-tree_formatter = HypTreeFormatter(tree)   # Wrap the tree with a formatter for nicer visualization
-tree_formatter.print_tree()
+tree.plot_tree_text()
 ```
 ```
        *
@@ -62,8 +61,7 @@ __Asymmetric binary tree__:
 If you want to create an asymmetric binary tree, call `asymmetric_tree()`:
 ```python
 tree = asymmetric_tree(h=3)
-tree_formatter = HypTreeFormatter(tree)   # Wrap the tree with a formatter for nicer visualization
-tree_formatter.print_tree()
+tree.plot_tree_text()
 ```
 ```
  *
@@ -82,8 +80,7 @@ The most flexible way of creating a tree is to use the [Newick format](https://e
 # Simplest Newick string without node name and edge length
 newick_str = "((,),);"
 tree = tree_from_newick(newick_str)
-tree_formatter = HypTreeFormatter(tree)
-tree_formatter.print_tree()
+tree.plot_tree_text()
 ```
 ```
   *
@@ -96,8 +93,7 @@ tree_formatter.print_tree()
 # Common Newick string with node names and edge lengths
 newick_str = "((A:0.2,B:0.1)C:0.3,D:0.1)F:0.5;"
 tree = tree_from_newick(newick_str)
-tree_formatter = HypTreeFormatter(tree)
-tree_formatter.print_tree()
+tree.plot_tree_text()
 ```
 ```
   F
@@ -188,7 +184,9 @@ sample_tree = exe.down(tree)
 
 * Local tree update 
 
-In some cases, local updates may be needed instead of executing the function through the entire tree, like MCMC parameter sampling for certain nodes, where the `OrderedExecutor` is no longer available since the update depends on the neighbours. Instead, `UnorderedExecutor` is designed for this case. Compared with `OrderedExecutor`, where a key method `_determine_execution_order()` is used to determine the order of the whole tree, in `UnorderedExecutor`, this is replaced by `_determine_execution_pools()`, which stores the pending nodes that can be in any order. Any new unordered executor should inherit `UnorderedExecutor` with rewritten `_determine_executor_pools` and `_iter_pools` methods. Hyperiax implemented a classical unordered executor called `RedBlackExecutor`, which treats the tree as a red-black tree and executes red and black parts alternatively. Besides the executor, the update function should inherit from the base class `UpdateModel` with the implemented `update()` method.
+In some cases, local updates may be needed instead of executing the function through the entire tree, like MCMC parameter sampling for certain nodes, where the `OrderedExecutor` is no longer available since the update depends on the neighbors. Instead, `UnorderedExecutor` is designed for this case. Compared with `OrderedExecutor`, where a key method `_determine_execution_order()` is used to determine the order of the whole tree, in `UnorderedExecutor`, this is replaced by `_determine_execution_pools()`, which stores the pending nodes that can be in any order. Any new unordered executor should inherit `UnorderedExecutor` with rewritten `_determine_executor_pools` and `_iter_pools` methods. Hyperiax implemented a classical unordered executor called `RedBlackExecutor`, which treats the tree as a red-black tree and executes red and black parts alternatively. Besides the executor, the update function should inherit from the base class `UpdateModel` with the implemented `update()` method.
+
+Besides the executor, Hyperiax provides two different parameter types, `FixedParameter` and `VarianceParameter`, to distinguish between the fixed parameters and variable parameters; the latter is usually assumed to follow a Gamma distribution. A `VarianceParameter` object has a `propose` method, which shall return a new `VarianceParameter` object with a new sampled value given the previous value. 
 ```python
 # Define the MCMC update function
 from hyperiax.models.updatemodel import UpdateModel
@@ -208,10 +206,12 @@ class MCMC(UpdateModel):
 
 # Store the parameters that need to be updated
 from hyperiax.mcmc.parameterstore import ParameterStore
+from hyperiax.mcmc.fixedparameter import FixedParameter
+from hyperiax.mcmc.varianceParameter import VarianceParameter
 from hyperiax.execution.redblackexecutor import RedBlackExecutor
 params = ParameterStore({
-    'lambd': FixedParameter(0.5),
-    # put more parameters here
+    'lambd': FixedParameter(value=0.5),    # A fixed parameter "lambd" with a value of 0.5
+    'alpha': VarianceParameter(value=2)    # A random parameter "alpha" with an initial value of 2, with a proposal variance of 0.01 by default
 })
 
 # Instantiate model and executor
@@ -225,8 +225,9 @@ for node in it:
     key, subkey = jax.random.split(key)
     proposed = params.propose(subkey)
 
-    accepted = exe.update(node, proposed)
-    params.update(proposed, accepted)
+    accepted = exe.update(node, proposed.values())
+    if accepted:
+        params = proposed
 ```
 
 ### Save the tree and load it 
@@ -234,14 +235,12 @@ Finally, if you have a tree instance and would like to store the topology for fu
 ```python
 tree = THeight_legacy(h=3, degree=3)
 print("Old tree structure:")
-tree_formatter = HypTreeFormatter(tree)
-tree_formatter.print_tree()
+tree.plot_tree_text()
 tree_newick = tree.tree_to_newick()
 print("Newick string:"+tree_newick)
 new_tree = tree_from_newick(tree_newick)
-new_tree_formatter = HypTreeFormatter(tree)
 print("New tree structure:")
-new_tree_formatter.print_tree()
+new_tree.plot_tree_text()
 ```
 ```
 Old tree structure:
