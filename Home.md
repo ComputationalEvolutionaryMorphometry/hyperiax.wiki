@@ -18,17 +18,16 @@ Home
 
 
 ## What is Hyperiax
-Hyperiax is an advanced tool for simulating phylogenetic trees and performing statistical analyses on them based on biological data such as genetic and morphological information. This tool is designed to provide researchers with comprehensive features and functionalities for working with biological data, including customization of message-passing operations within the tree.
+Hyperiax is a tool for tree traversal and large-scale parallel computations over trees. Initially, Hyperiax was designed specifically for phylogenetic analysis of biological shape data. It is integrated with [JAXGeometry](https://bitbucket.org/stefansommer/jaxgeometry/src/main/), a computational differential geometry toolbox implemented in JAX. However, Hyperiax's messaging system and operations are general and they can be applied for use in other contexts where fast tree-level computations are necessary.
 
-Hyperiax relies on JAX and Just-in-Time (JIT) compilation to enable high-performance, parallel simulations and other computations on trees with various structures. This allows you to quickly and efficiently generate simulations of phylogenetic trees that accurately represent the underlying biological data. Additionally, Hyperiax provides a user-friendly interface that allows you to visualize and explore the simulations you generate.
+Hyperiax relies on JAX and Just-in-Time (JIT) compilation to enable high-performance, parallel simulations and other computations on trees with various structures.
 
-Our examples of shape analysis rely on [JAXGeometry](https://bitbucket.org/stefansommer/jaxgeometry/src/main/), which is a framework for geometric statistics and differential geometry algorithms using JAX. 
-
-Hyperiax is inspired by the following literature and resources, which are all appreciated:
+Hyperiax was inspired by the backwards filtering, forward guiding approach described in
 * [Introduction to Automatic Backward Filtering Forward Guiding](https://arxiv.org/abs/2203.04155)
+* [Automatic Backward Filtering Forward Guiding for Markov processes and graphical models](https://arxiv.org/abs/2010.03509)
 
 ## What is Hyperiax for
-Hyperiax supports tree-level execution of different kinds of algorithms that you can specify to speed them up. We provided the following examples:
+Hyperiax enables tree traversal and computations over tree given functions for the message passing and edge and node specific computations. We currently exemplify this with the following examples:
 * MCMC sampling
 * Mean estimation
 * LDDMM alignment/PCA
